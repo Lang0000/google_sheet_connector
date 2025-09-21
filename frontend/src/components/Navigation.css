@@ -1,0 +1,25 @@
+.main-nav {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1rem;
+}
+
+.main-nav a {
+    padding: 0.5rem 1rem;
+    text-decoration: none;
+    color: var(--text-secondary);
+    border-radius: 6px;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.main-nav a:hover {
+    background-color: var(--secondary-bg);
+    color: var(--text-primary);
+}
+
+.main-nav a.active {
+    background-color: var(--accent-color);
+    color: var(--text-primary);
+}

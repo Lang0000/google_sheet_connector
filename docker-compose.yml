@@ -1,0 +1,45 @@
+version: '3.8'
+
+# Defines the services that make up your application
+services:
+  # Backend service configuration
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sheets-connector-backend
+    volumes:
+      # Mounts the local 'data' directory into the container for persistent storage
+      - ./data:/app/data
+    ports:
+      # Exposes port 8000 of the container to port 8000 on the host machine
+      - "8000:8000"
+    restart: unless-stopped
+    env_file:
+      # Loads environment variables from a .env file in the project root
+      - .env
+    networks:
+      # Connects the service to the custom network
+      - app-network
+
+  # Frontend service configuration
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: sheets-connector-frontend
+    ports:
+      # Exposes port 80 of the Nginx container to port 3000 on the host machine
+      - "3000:80"
+    depends_on:
+      # Ensures the backend service starts before the frontend service
+      - backend
+    restart: unless-stopped
+    networks:
+      # Connects the service to the custom network
+      - app-network
+
+# Defines the custom network for inter-service communication
+networks:
+  app-network:
+    driver: bridge
